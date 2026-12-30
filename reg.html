@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #111111;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        /* Decorative circles */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        .circle.one {
+            width: 250px;
+            height: 250px;
+            background: #ff5c35;
+            top: -100px;
+            left: -80px;
+        }
+
+        .circle.two {
+            width: 180px;
+            height: 180px;
+            background: #ffd166;
+            bottom: -70px;
+            right: -50px;
+        }
+
+        .circle.three {
+            width: 100px;
+            height: 100px;
+            background: #06d6a0;
+            top: 20%;
+            right: 8%;
+        }
+
+        /* Main card */
+
+        .container {
+            width: 950px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 38% 62%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Left section */
+
+        .left {
+            padding: 45px;
+            background: #ff5c35;
+            color: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .left-content {
+            margin-top: 50px;
+        }
+
+        .left h1 {
+            font-size: 52px;
+            line-height: 0.95;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .left p {
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .number {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Right section */
+
+        .right {
+            padding: 45px 55px;
+            background: #171717;
+        }
+
+        .form-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .form-heading h2 {
+            font-size: 28px;
+        }
+
+        .form-heading span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* Form */
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .field {
+            margin-bottom: 25px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            margin-bottom: 9px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #555;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .field input:focus {
+            border-bottom: 2px solid #ff5c35;
+        }
+
+        .field input::placeholder {
+            color: #555;
+        }
+
+        /* Gender */
+
+        .gender-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .gender-options input {
+            display: none;
+        }
+
+        .gender-options label {
+            border: 1px solid #444;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        .gender-options input:checked + label {
+            background: #ff5c35;
+            border-color: #ff5c35;
+            color: #111;
+        }
+
+        /* Bottom */
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .terms {
+            font-size: 11px;
+            color: #777;
+            max-width: 230px;
+            line-height: 1.5;
+        }
+
+        .submit {
+            border: none;
+            background: #ffd166;
+            color: #111;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 20px;
+                overflow: auto;
+            }
+
+            .container {
+                width: 100%;
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 35px;
+                min-height: 300px;
+            }
+
+            .left h1 {
+                font-size: 40px;
+            }
+
+            .right {
+                padding: 35px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .bottom {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative shapes -->
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
+
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left">
+
+            <div class="logo">
+                NØVA
+            </div>
+
+            <div class="left-content">
+
+                <div class="number">
+                    01 / JOIN US
+                </div>
+
+                <h1>
+                    Create<br>
+                    something<br>
+                    new.
+                </h1>
+
+                <p>
+                    Your journey starts here.
+                    Create an account and become
+                    part of something different.
+                </p>
+
+            </div>
+
+            <div class="number">
+                EST. 2026
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+            <div class="form-heading">
+
+                <h2>Create Account</h2>
+
+                <span>01 — 06</span>
+
+            </div>
+
+
+            <form>
+
+                <!-- Name + Email -->
+
+                <div class="row">
+
+                    <div class="field">
+                        <label for="name">01 — Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your name"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="field">
+                        <label for="email">02 — Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="field">
+
+                    <label>03 — Gender</label>
+
+                    <div class="gender-options">
+
+                        <input
+                            type="radio"
+                            id="male"
+                            name="gender"
+                            value="male"
+                            required
+                        >
+                        <label for="male">Male</label>
+
+
+                        <input
+                            type="radio"
+                            id="female"
+                            name="gender"
+                            value="female"
+                        >
+                        <label for="female">Female</label>
+
+
+                        <input
+                            type="radio"
+                            id="other"
+                            name="gender"
+                            value="other"
+                        >
+                        <label for="other">Other</label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Mobile -->
+
+                <div class="field">
+
+                    <label for="mobile">
+                        04 — Mobile Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        placeholder="+91 9876543210"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="row">
+
+                    <div class="field">
+
+                        <label for="password">
+                            05 — Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="confirmPassword">
+                            06 — Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Repeat password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Bottom -->
+
+                <div class="bottom">
+
+                    <p class="terms">
+                        By creating an account, you agree
+                        to our terms and privacy policy.
+                    </p>
+
+                    <button
+                        type="submit"
+                        class="submit"
+                    >
+                        Create Account →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
